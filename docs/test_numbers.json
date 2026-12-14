@@ -1,0 +1,6 @@
+[
+ ["official RISC-V tests", 49, "rv32ui + rv32um"],
+ ["random programs", 2300, "3 batches, final Verilog"],
+ ["C programs", 3, "hello, primes, Mandelbrot"],
+ ["on the routed gates", 252, "49 + 200 random + 3 C"]
+]

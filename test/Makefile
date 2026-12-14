@@ -1,0 +1,22 @@
+# cocotb Makefile (Tiny Tapeout template layout). Program: ../sw/build/hello_tb.hex (made by test.py)
+SIM ?= icarus
+TOPLEVEL_LANG ?= verilog
+SRC_DIR = $(PWD)/../src
+PROJECT_SOURCES = project.v core.v qspi.v
+
+ifneq ($(GATES),yes)
+SIM_BUILD = sim_build/rtl
+VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+else
+SIM_BUILD = sim_build/gl
+COMPILE_ARGS += -DGL_TEST -DFUNCTIONAL -DSIM -DUNIT_DELAY=\#1
+VERILOG_SOURCES += $(PDK_ROOT)/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog/sg13g2_stdcell.v
+VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+endif
+
+COMPILE_ARGS += -I$(SRC_DIR)
+VERILOG_SOURCES += $(PWD)/qspi_mem_model.v $(PWD)/tb.v
+PLUSARGS += +prog=$(PWD)/hello_tb.hex
+TOPLEVEL = tb
+COCOTB_TEST_MODULES = test
+include $(shell cocotb-config --makefiles)/Makefile.sim

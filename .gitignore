@@ -1,0 +1,15 @@
+.venv/
+ext/riscv-tests/
+ext/tt/*/runs/
+test/work/
+test/run/
+test/sim_build/
+test/results.xml
+test/*.vcd
+sw/build/
+__pycache__/
+*.log
+ext/tt_breakout/
+docs/previews/
+video_local/
+ext/ttihp26b/
